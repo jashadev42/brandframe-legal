@@ -191,6 +191,20 @@ p.section-sub { color: var(--ink3); font-size: 17px; max-width: 620px; margin-bo
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 16px;
 }
+/* Desktop: fixed thirds via flex so an incomplete last row (e.g. 8 cards =
+   3+3+2) centers instead of leaving an empty slot on the right. 980px matches
+   where the grid fits 3 columns; the 34px (not 32px) leaves sub-pixel slack so
+   rounding can never overflow the row and wrap it to 2. */
+@media (min-width: 980px) {
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .grid .card {
+    flex: 0 1 calc((100% - 34px) / 3);
+  }
+}
 .card {
   background: var(--surface);
   border: 1px solid var(--hairline);
