@@ -269,6 +269,56 @@ p.section-sub { color: var(--ink3); font-size: 17px; max-width: 620px; margin-bo
 .ph-2 { background: linear-gradient(160deg, rgba(236,72,153,0.16), rgba(236,72,153,0.03) 60%), var(--surface2); }
 .ph-3 { background: linear-gradient(160deg, rgba(129,140,248,0.16), rgba(129,140,248,0.03) 60%), var(--surface2); }
 
+/* ---------- What's new spotlight ---------- */
+.spotlight {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  margin-top: 56px;
+}
+.spotlight + .spotlight { margin-top: 88px; }
+.spotlight.reverse { flex-direction: row-reverse; }
+.spotlight .phone { width: 270px; }
+.spotlight-copy { flex: 1; max-width: 520px; }
+.spot-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid;
+  margin-bottom: 16px;
+}
+.spotlight-copy h3 {
+  color: var(--ink);
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.spotlight-copy > p { color: var(--ink3); font-size: 16px; margin-bottom: 18px; }
+.spot-list { list-style: none; }
+.spot-list li {
+  color: var(--ink2);
+  font-size: 15px;
+  padding: 7px 0 7px 28px;
+  position: relative;
+}
+.spot-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--neon);
+  font-weight: 700;
+}
+.spotlight-copy .spot-note { color: var(--ink4); font-size: 12px; margin: 14px 0 0; }
+
+@media (max-width: 820px) {
+  .spotlight, .spotlight.reverse { flex-direction: column; gap: 32px; text-align: left; }
+  .spotlight .phone { width: 240px; }
+}
+
 /* ---------- Pricing ---------- */
 .pricing-grid {
   display: grid;
